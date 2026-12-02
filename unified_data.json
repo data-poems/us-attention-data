@@ -1,7 +1,7 @@
 {
     "metadata": {
         "title": "US Global Sentiment Impact Database",
-        "description": "Comprehensive database of US actions and events impacting global sentiment with geographic and temporal data for visualization",
+        "description": "Polling summaries and historical event annotations with geographic and temporal fields for visualization; individual source citations and redistribution permissions are not documented",
         "version": "2.0",
         "last_updated": "2025-12-15",
         "data_sources": [
@@ -9,7 +9,8 @@
             "Gallup",
             "Morning Consult",
             "Various Academic Sources"
-        ]
+        ],
+        "provenance_status": "Unverified source-level citations and permissions; see README.md#license-and-provenance"
     },
     "countries": [
         {

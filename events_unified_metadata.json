@@ -1,25 +1,37 @@
 {
-  "dataset_name": "Unified Events Database",
+  "dataset_name": "Event Annotations and Hypothetical Scenarios",
   "last_updated": "2025-12-19",
   "source": "Consolidated from unified_data.json, events-database.js, events.json, and weekly_trends.json",
-  "record_count": 177,
-  "fields": {
-    "metadata.version": "Schema version (3.0)",
-    "metadata.last_updated": "Date of last data update",
-    "metadata.sources": "Array of source files used to compile this dataset",
-    "metadata.total_events": "Total number of events in the dataset",
-    "events[].id": "Unique event identifier",
-    "events[].date": "Date of the event",
-    "events[].name": "Short name or title of the event",
-    "events[].description": "Detailed description of the event",
-    "events[].regions": "Geographic regions affected by the event",
-    "events[].impact_score": "Numeric impact assessment score",
-    "events[].sentiment_direction": "Direction of sentiment change (positive/negative/neutral)",
-    "events[].affected_countries": "List of countries affected by the event",
-    "events[].polling_evidence": "Related polling data or evidence of public opinion impact",
-    "events[].google_trends": "Related Google Trends search data",
-    "events[].tags": "Categorical tags for the event",
-    "events[].week": "Week number within the year"
+  "record_count": {
+    "events": 34,
+    "scenarios": 143,
+    "total": 177
   },
-  "notes": "Master unified event database combining multiple attention data sources into a single timeline of 177 significant events. Includes impact scoring, sentiment analysis, and cross-referenced Google Trends data. Version 3.0 schema. Used by the one-year US global sentiment visualization."
+  "fields": {
+    "metadata.version": "Schema version (3.1)",
+    "metadata.last_updated": "Date of last data update",
+    "metadata.sources": "Historical source filenames; some inputs are not included in this repository",
+    "metadata.total_events": "Count of event annotations in events (34)",
+    "events[].id": "Source event identifier",
+    "events[].date": "Date of the event; optional, not present on every annotation",
+    "events[].name": "Short name or title of the event",
+    "events[].description": "Detailed description of the event; optional, not present on every annotation",
+    "events[].regions": "Region list or object keyed by region, depending on the source",
+    "events[].impact_score": "Numeric impact annotation, not a validated measurement; optional",
+    "events[].sentiment_direction": "Sentiment direction annotation; optional and source-specific",
+    "events[].affected_countries": "List of countries affected by the event; optional, not present on every annotation",
+    "events[].polling_evidence": "Narrative polling claim without an individual study citation; optional",
+    "events[].google_trends": "Narrative search-interest claim, not a numeric API time series; optional",
+    "events[].tags": "Categorical tags for the event",
+    "events[].week": "Week number within the year",
+    "metadata.total_scenarios": "Count of explicitly hypothetical records in scenarios (143)",
+    "metadata.total_records": "Combined count of both collections (177)",
+    "events[].impact": "Impact annotation used by records without impact_score",
+    "events[].sentiment": "Numeric sentiment annotation used by some records",
+    "scenarios[]": "Separate collection of 143 hypothetical scenarios, not observed measurements",
+    "scenarios[].is_hypothetical": "Always true",
+    "scenarios[].source": "Original scenario source identifier",
+    "scenarios[].date": "Scenario date, not an observation timestamp"
+  },
+  "notes": "The events array holds 34 annotations not marked hypothetical: 15 dated historical annotations and 19 undated annotations with week numbers. Absence of a hypothetical flag does not establish authenticity. The scenarios array holds all 143 explicitly hypothetical records. Impact and sentiment fields are annotations, not validated measurements. Historical source filenames include files absent from this repository."
 }

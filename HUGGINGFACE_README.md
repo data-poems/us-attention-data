@@ -1,170 +1,129 @@
 ---
-license: mit
 task_categories:
-- time-series-forecasting
-- text-classification
+  - time-series-forecasting
+  - feature-extraction
 language:
-- en
+  - en
 tags:
-- attention-metrics
-- wikipedia
-- google-trends
-- gdelt
-- pageviews
-- search-interest
-- media-coverage
-- sentiment-analysis
-- event-tracking
+  - attention-metrics
+  - wikipedia
+  - gdelt
+  - google-trends
+  - united-states
+  - media-analysis
+  - time-series
 pretty_name: US Attention Data
 size_categories:
-- 1K<n<10K
+  - 1K<n<10K
 ---
 
 # US Attention Data
 
-Digital attention metrics tracking Wikipedia pageviews, Google Trends search interest, and GDELT global event coverage for United States-related topics throughout 2025.
+A static collection of Wikipedia pageviews, Google Trends search-interest snapshots, GDELT media-coverage records, polling summaries, and event annotations. Coverage and provenance vary by file; the collection includes curated summaries and hypothetical scenarios.
 
-## Dataset Description
+I built this dataset for the [one-year](https://dr.eamer.dev/datavis/one-year/) visualization project, which maps US global sentiment over time. Part of the [Data Trove](https://dr.eamer.dev/datavis/data_trove/) collection.
 
-This dataset aggregates attention signals from three authoritative sources to track how digital attention flows around US-related topics:
+## Limits
 
-- **Wikipedia Pageviews** (Wikimedia REST API) - 2.5MB tracking 8 key articles across countries
-- **Google Trends** (pytrends API) - 810KB covering 138 search terms in the US region
-- **GDELT 2.1** (Doc API) - Event mentions across 44 countries
+- **Wikipedia country labels are language-edition proxies, not measurements of readers in those countries.** Several labels share the same edition. Do not sum them as independent country audiences. Failed article requests are recorded in `errors`.
+- **Weekly trends are curated.** `weekly_trends.json` contains narrative selections and intensity scores; it does not establish the top searches measured by an API.
+- **All 306 Google Trends components in `weekly_attention_timeline.json` are null.** The file contains Wikipedia and GDELT components plus derived regional scores. Its historical source list names `google_trends_interest.json`, which is absent here; `trends_data.json` is not documented as a replacement. Normalization code is not included.
+- **Hypothetical scenarios are separate from event annotations.** In `events_unified.json`, `events` contains 34 annotations and `scenarios` contains 143 explicitly hypothetical records. The schema is version 3.1. Consumers that previously read all 177 records from `events` must read `scenarios` separately if needed. The other 34 annotations are not independently verified observations.
+- Polling values and event impact scores lack precise source citations and a reproducible derivation. They are summaries and annotations, not certified measurements. These snapshots do not establish an attention-decay rate or a cross-source correlation.
+- This repository contains static JSON snapshots and example notebooks. It does not include a fetcher, collection pipeline, application build, or automated refresh command.
 
-### Use Cases
+## What's inside
 
-- Media attention analysis
-- Event impact measurement
-- Search trend correlation
-- Cross-platform attention patterns
-- News cycle dynamics
-- Public interest tracking
+| File | Contents | Coverage and limits |
+|------|----------|---------------------|
+| `wikipedia_pageviews.json` | 44 country labels, 20 language editions, 8 requested article titles | Daily records: 2025-01-01 to 2025-12-19; week starts: 2024-12-30 to 2025-12-15. Coverage varies by article and edition; errors are retained. |
+| `wikipedia_event_articles.json` | 10 articles, 91 daily records each | 2025-10-20 to 2026-01-18. |
+| `wikipedia_trending.json` | 500 articles | Dated entries: 2025-12-20 to 2026-01-18; not every article appears every day. |
+| `trends_data.json` | 138 search terms, US region | Dated entries: 2025-01-05 to 2025-12-14. The embedded collection window says 2025-01-06 to 2025-12-18. |
+| `weekly_trends.json` | 49 curated weekly summaries | 2025-01-06 to 2025-12-14. Topics and intensity scores are curated, not raw API rankings. |
+| `gdelt_timeline.json` | 44 country entries; 30 have nonempty weekly data | Week starts: 2024-12-30 to 2025-12-15. Eleven entries have errors and three have empty timelines. |
+| `gdelt_weekly_events.json` | 245 article records across 53 weekly buckets | 2025-01-01 to 2025-12-31. These are selected article titles and URLs, not total event counts or tone scores. |
+| `events_unified.json` | 34 event annotations and 143 separate hypothetical scenarios | Dated annotations: 1954-06-18 to 2023-10-07; 19 other annotations have only week numbers. Scenarios: 2025-01-01 to 2025-12-24. |
+| `weekly_attention_timeline.json` | 51 weekly entries across 6 regions | Week starts: 2024-12-30 to 2025-12-15. All 306 Google Trends component values are null. |
+| `unified_data.json` | 17 countries, 15 historical event annotations, 2 metric groups, 4 regions | Country timeline years vary from 2003 to 2025; event dates run from 1954-06-18 to 2023-10-07. Polling citations are incomplete. |
 
-## Dataset Structure
+Each of the 10 data files has a companion `*_metadata.json` file. The three collection catalogs are `attention_metadata.json`, `dataset_index.json`, and `dataset-metadata.json`.
 
-### Data Files (10 total, 4.3 MB)
+## Loading the data
 
-#### Wikipedia Pageviews
-- `wikipedia_pageviews.json` - 2.5 MB - Country-level pageview analysis
-- `wikipedia_trending.json` - 250 KB - Top 500 trending articles
-- `wikipedia_event_articles.json` - 210 KB - Event-driven article tracking
-
-#### Google Trends
-- `trends_data.json` - 810 KB - 138 search terms, full year time series
-- `weekly_trends.json` - 26 KB - Weekly aggregated snapshot
-
-#### GDELT Event Coverage
-- `gdelt_timeline.json` - 131 KB - 44 countries, event mentions
-- `gdelt_weekly_events.json` - 158 KB - Weekly event aggregation
-
-#### Unified Cross-Source
-- `events_unified.json` - 88 KB - 177 events combined
-- `unified_data.json` - 27 KB - High-level unified analysis
-- `weekly_attention_timeline.json` - 56 KB - Weekly cross-platform metrics
-
-### Metadata Files
-
-Each data file has a companion `*_metadata.json` with:
-- Source API details
-- Field descriptions
-- Update timestamps
-- Record counts
-- Usage notes
-
-## Data Collection
-
-### Wikipedia (Wikimedia REST API)
-- **Endpoint**: `https://wikimedia.org/api/rest_v1`
-- **Auth**: None required
-- **Rate Limit**: 5000 req/hour per IP
-- **License**: CC0 Public Domain
-
-### Google Trends (pytrends)
-- **Package**: `pytrends` Python library
-- **Auth**: None required
-- **Rate Limit**: Soft limits (use responsibly)
-- **License**: Google Terms of Service
-
-### GDELT (GDELT 2.1 Doc API)
-- **Endpoint**: `https://api.gdeltproject.org/api/v2/doc/doc`
-- **Query**: `("United States" OR "United States of America")`
-- **Auth**: None required
-- **License**: Free for research and commercial use
-
-## Loading the Data
+Run Python from the repository root. JSON loading uses only the standard library:
 
 ```python
 import json
-import pandas as pd
 
-# Load Wikipedia pageviews
-with open('data/wikipedia_pageviews.json') as f:
-    wp_data = json.load(f)
+with open("wikipedia_pageviews.json", encoding="utf-8") as f:
+    pageviews = json.load(f)
 
-# Load Google Trends
-trends = pd.read_json('data/trends_data.json')
-
-# Load GDELT events
-with open('data/gdelt_timeline.json') as f:
-    gdelt = json.load(f)
+with open("events_unified.json", encoding="utf-8") as f:
+    event_data = json.load(f)
+annotations = event_data["events"]
+hypothetical_scenarios = event_data["scenarios"]
 ```
 
-## Key Findings
+The files are nested JSON, not uniform tables. For example, pageview timelines live under `countries[code]["articles"][title]`, and search-interest timelines under `terms[term]["data"]`.
 
-- **Wikipedia** serves as primary information source with event-driven pageview spikes
-- **Google Trends** shows search volatility averaging 3-5 day persistence
-- **GDELT** reveals uneven global media coverage (Western bias)
-- **Cross-source correlation** during major events (disasters, elections, conflicts)
-- **Attention decay** follows exponential curve with 2-4 day half-life
+### Notebooks
 
-## Visualizations
+With Jupyter already available, open either notebook from the repository root:
 
-Three live dashboards built on this data:
+```sh
+jupyter notebook demo_notebook.ipynb
+jupyter notebook exploration.ipynb
+```
 
-1. **One-Year US Global Sentiment** - [dr.eamer.dev/datavis/one-year](https://dr.eamer.dev/datavis/one-year)
-   - Uses: `gdelt_timeline.json`
-   - Visualizes global media coverage patterns
+Both notebooks require Python, pandas, and Matplotlib. The demo also imports seaborn, and the exploration notebook imports NumPy. The demo explores the 10 event-linked Wikipedia articles. The exploration notebook plots curated weekly scores, event annotations, and polling summaries with the limits described above. No dependency manifest or environment lockfile is included.
 
-2. **Trends 2025** - [dr.eamer.dev/datavis/trends-2025](https://dr.eamer.dev/datavis/trends-2025)
-   - Uses: `trends_data.json`
-   - Interactive Google Trends dashboard
+### D3.js
 
-3. **Wikipedia Attention Analytics** - [dr.eamer.dev/datavis/wiki-attention](https://dr.eamer.dev/datavis/wiki-attention)
-   - Uses: `wikipedia_pageviews.json`
-   - Pageview trend analysis
+In an existing D3 page served alongside the JSON files:
+
+```javascript
+const pageviews = await d3.json("wikipedia_pageviews.json");
+const gdelt = await d3.json("gdelt_weekly_events.json");
+```
+
+## Distribution
+
+- **GitHub**: [data-poems/us-attention-data](https://github.com/data-poems/us-attention-data)
+- **Kaggle**: [lucassteuber/us-attention-data](https://www.kaggle.com/datasets/lucassteuber/us-attention-data)
+- **HuggingFace**: [lukeslp/us-attention-data](https://huggingface.co/datasets/lukeslp/us-attention-data)
+
+These are documented distribution locations; mirror contents may differ from this snapshot.
+
+## Related
+
+- [one-year visualization](https://dr.eamer.dev/datavis/one-year/)
+- [Data Trove](https://dr.eamer.dev/datavis/data_trove/)
+- [Trends 2025](https://dr.eamer.dev/datavis/trends-2025/)
+- [Wikipedia Attention Analytics](https://dr.eamer.dev/datavis/wiki-attention/)
 
 ## Citation
 
 ```bibtex
 @dataset{steuber2026attention,
-  title={US Attention Data: Digital Attention Metrics from Wikipedia, Google Trends, and GDELT},
+  title={US Attention Data},
   author={Steuber, Luke},
   year={2026},
-  publisher={HuggingFace},
-  url={https://huggingface.co/datasets/lukeslp/us-attention-data}
+  publisher={GitHub},
+  url={https://github.com/data-poems/us-attention-data}
 }
 ```
 
+## License and provenance
 
-## Distribution
+[MIT](LICENSE) applies to my original code and documentation. It does not grant rights to third-party data. I have not established a single redistribution license for the full collection.
 
-- **GitHub**: [lukeslp/us-attention-data](https://github.com/lukeslp/us-attention-data)
-- **Kaggle**: [lucassteuber/us-attention-data](https://www.kaggle.com/datasets/lucassteuber/us-attention-data)
+| Material | Recorded provenance | Permission documentation in this repository |
+|----------|---------------------|---------------------------------------------|
+| Wikipedia pageview files | [Wikimedia Pageviews API](https://wikimedia.org/api/rest_v1/); project, article, and date fields | API attribution is recorded, but applicable terms for these metric snapshots are not included. Article-content licensing does not establish the license of pageview metrics. Earlier CC0 and CC BY-SA labels were inconsistent and are not treated as verified permissions. |
+| Google Trends files | [Google Trends](https://trends.google.com/) via pytrends; term, region, and date fields; weekly summaries also cite news research | Exact requests and redistribution permissions are not documented. A library license, generic terms link, or fair-use assertion does not establish permission for these snapshots. |
+| GDELT files | [GDELT Doc API](https://api.gdeltproject.org/api/v2/doc/doc); query and timestamps; weekly records include article URLs | Source attribution is retained. A copy or precise citation of applicable redistribution terms is absent; article titles and other publisher material may have separate rights. |
+| Polling summaries in `unified_data.json` and related event annotations | Pew Research Center, Gallup, Morning Consult, and unspecified academic sources | Study/report citations, fieldwork dates, methodology, and redistribution permissions are missing. Institution names alone do not substantiate individual values. |
+| Curated event annotations and hypothetical scenarios | Source identifiers and hypothetical flags in `events_unified.json` | Source-level citations and rights documentation are incomplete. Hypothetical records are not API observations. |
 
-## License
-
-MIT License - See LICENSE file for details.
-
-Data sources have their own licenses:
-- Wikipedia data: CC0 Public Domain
-- Google Trends: Subject to Google Terms of Service
-- GDELT: Free for research and commercial use
-
-## About
-
-Created by Luke Steuber
-
-- **Website**: [lukesteuber.com](https://lukesteuber.com)
-- **Portfolio**: [dr.eamer.dev](https://dr.eamer.dev)
-- **Bluesky**: [@lukesteuber.com](https://bsky.app/profile/lukesteuber.com)
+Source-specific citations and permissions need review before further redistribution. Existing third-party records and source attributions are retained pending that review.

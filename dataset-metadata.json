@@ -1,21 +1,14 @@
 {
   "title": "US Attention Data",
   "id": "lucassteuber/us-attention-data",
-  "licenses": [{"name": "MIT"}],
-  "subtitle": "Wikipedia views, Google Trends, GDELT coverage for US topics in 2025",
-  "description": "Digital attention metrics tracking Wikipedia pageviews, Google Trends search interest, and GDELT global event coverage for United States-related topics throughout 2025.\n\n## Data Sources\n\n- **Wikimedia REST API**: CC0 Public Domain\n- **Google Trends** (via pytrends): Google TOS\n- **GDELT 2.1 Doc API**: Free for research and commercial use\n\n## Stats\n\n- 10 data files, 4.3 MB total\n- Date range: 2025-01-01 to 2025-12-31\n- Geographic coverage: United States (primary), 44 countries (GDELT)\n\n## Visualizations\n\n- [One-Year US Global Sentiment](https://dr.eamer.dev/datavis/one-year) - GDELT timeline\n- [Trends 2025](https://dr.eamer.dev/datavis/trends-2025) - Google Trends data\n- [Wikipedia Attention Analytics](https://dr.eamer.dev/datavis/wiki-attention) - Pageviews",
+  "licenses": [],
+  "subtitle": "Static attention snapshots, curated event annotations, and polling summaries",
+  "description": "Coverage varies by file. Wikipedia country labels use language-edition proxies; weekly trends are curated; all 306 Google Trends components in the weekly composite are null. events_unified.json separates 34 event annotations from 143 explicitly hypothetical scenarios. Polling sources lack precise citations and redistribution documentation. See README.md for per-file coverage and provenance limits.",
   "isPrivate": false,
-  "original_description": "Digital attention metrics tracking Wikipedia pageviews, Google Trends search interest, and GDELT global event coverage for United States-related topics throughout 2025.",
   "version": "1.0.0",
   "created": "2026-02-14",
-  "updated": "2026-02-14",
-  "author": {
-    "name": "Luke Steuber",
-    "email": "luke@lukesteuber.com",
-    "url": "https://lukesteuber.com",
-    "bluesky": "@lukesteuber.com"
-  },
-  "license": "MIT",
+  "updated": "2026-12-02",
+  "license": null,
   "keywords": [
     "attention-metrics",
     "wikipedia",
@@ -41,80 +34,90 @@
     {
       "name": "Wikimedia REST API",
       "url": "https://wikimedia.org/api/rest_v1",
-      "license": "CC0 Public Domain"
+      "license": "Source-specific redistribution permissions are not verified; see README.md#license-and-provenance"
     },
     {
       "name": "Google Trends",
       "package": "pytrends",
       "url": "https://github.com/GeneralMills/pytrends",
-      "license": "Apache 2.0 (package), Google TOS (data)"
+      "license": "Source-specific redistribution permissions are not verified; see README.md#license-and-provenance"
     },
     {
       "name": "GDELT 2.1 Doc API",
       "url": "https://api.gdeltproject.org/api/v2/doc/doc",
-      "license": "Free for research and commercial use"
+      "license": "Source-specific redistribution permissions are not verified; see README.md#license-and-provenance"
+    },
+    {
+      "name": "Pew Research Center, Gallup, Morning Consult, and unspecified academic sources",
+      "citation_status": "Individual study citations, methods, and permissions are missing"
     }
   ],
   "stats": {
-    "total_files": 20,
+    "json_files": 23,
     "data_files": 10,
-    "metadata_files": 10,
-    "total_size_mb": 4.3,
-    "date_range": "2025-01-01 to 2025-12-31",
-    "geographic_coverage": "United States (primary), 44 countries (GDELT)"
+    "companion_metadata_files": 10,
+    "collection_catalogs": 3,
+    "total_data_size_mb": 4.309,
+    "date_range": "Varies by file; see attention_metadata.json",
+    "geographic_coverage": "Wikipedia: 44 country labels mapped to 20 editions; GDELT: 44 country entries with gaps; polling: 17 countries"
   },
   "files": {
     "data": [
-      "data/wikipedia_pageviews.json",
-      "data/wikipedia_trending.json",
-      "data/wikipedia_event_articles.json",
-      "data/trends_data.json",
-      "data/weekly_trends.json",
-      "data/gdelt_timeline.json",
-      "data/gdelt_weekly_events.json",
-      "data/events_unified.json",
-      "data/unified_data.json",
-      "data/weekly_attention_timeline.json"
+      "wikipedia_pageviews.json",
+      "wikipedia_event_articles.json",
+      "wikipedia_trending.json",
+      "trends_data.json",
+      "weekly_trends.json",
+      "gdelt_timeline.json",
+      "gdelt_weekly_events.json",
+      "events_unified.json",
+      "weekly_attention_timeline.json",
+      "unified_data.json"
     ],
     "documentation": [
       "README.md",
+      "HUGGINGFACE_README.md",
       "LICENSE",
+      "docs/DATA_VALIDATION_REPORT.md",
+      "attention_metadata.json",
       "dataset_index.json",
       "dataset-metadata.json"
     ],
-    "notebooks": [],
+    "notebooks": [
+      "demo_notebook.ipynb",
+      "exploration.ipynb"
+    ],
     "scripts": []
   },
   "usage": {
-    "python": "import json; with open('data/wikipedia_pageviews.json') as f: data = json.load(f)",
-    "pandas": "import pandas as pd; df = pd.read_json('data/trends_data.json')",
-    "huggingface": "from datasets import load_dataset; ds = load_dataset('lukeslp/us-attention-data')"
+    "python": "import json\nwith open(\"wikipedia_pageviews.json\", encoding=\"utf-8\") as f:\n    data = json.load(f)",
+    "pandas": "import json\nimport pandas as pd\nwith open(\"trends_data.json\", encoding=\"utf-8\") as f:\n    data = json.load(f)\ndf = pd.DataFrame(data[\"terms\"][\"4th of July\"][\"data\"])"
   },
   "visualizations": [
     {
       "title": "One-Year US Global Sentiment",
       "url": "https://dr.eamer.dev/datavis/one-year",
-      "uses": "data/gdelt_timeline.json"
+      "uses": "gdelt_timeline.json"
     },
     {
       "title": "Trends 2025",
       "url": "https://dr.eamer.dev/datavis/trends-2025",
-      "uses": "data/trends_data.json"
+      "uses": "trends_data.json"
     },
     {
       "title": "Wikipedia Attention Analytics",
       "url": "https://dr.eamer.dev/datavis/wiki-attention",
-      "uses": "data/wikipedia_pageviews.json"
+      "uses": "wikipedia_pageviews.json"
     }
   ],
   "citations": {
-    "bibtex": "@dataset{steuber2026attention,\n  title={US Attention Data: Digital Attention Metrics from Wikipedia, Google Trends, and GDELT},\n  author={Steuber, Luke},\n  year={2026},\n  publisher={GitHub/HuggingFace},\n  url={https://github.com/lukeslp/us-attention-data}\n}",
-    "apa": "Steuber, L. (2026). US Attention Data: Digital Attention Metrics from Wikipedia, Google Trends, and GDELT. Retrieved from https://github.com/lukeslp/us-attention-data"
+    "bibtex": "@dataset{steuber2026attention,\n  title={US Attention Data: Digital Attention Metrics from Wikipedia, Google Trends, and GDELT},\n  author={Steuber, Luke},\n  year={2026},\n  publisher={GitHub/HuggingFace},\n  url={https://github.com/data-poems/us-attention-data}\n}",
+    "apa": "Steuber, L. (2026). US Attention Data: Digital Attention Metrics from Wikipedia, Google Trends, and GDELT. Retrieved from https://github.com/data-poems/us-attention-data"
   },
   "publishing": {
     "github": {
-      "repo": "lukeslp/us-attention-data",
-      "url": "https://github.com/lukeslp/us-attention-data"
+      "repo": "data-poems/us-attention-data",
+      "url": "https://github.com/data-poems/us-attention-data"
     },
     "huggingface": {
       "dataset": "lukeslp/us-attention-data",
@@ -124,5 +127,6 @@
       "dataset": "lucassteuber/us-attention-data",
       "url": "https://www.kaggle.com/datasets/lucassteuber/us-attention-data"
     }
-  }
+  },
+  "license_scope": "MIT applies to original code and documentation only; no aggregate third-party data license has been verified. See README.md#license-and-provenance"
 }

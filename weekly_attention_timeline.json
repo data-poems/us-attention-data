@@ -6,7 +6,7 @@
       "gdelt_timeline.json",
       "wikipedia_pageviews.json"
     ],
-    "note": "Weekly regional attention scores are normalized from real sources; values are relative, not sentiment."
+    "note": "Wikipedia and GDELT components with derived relative regional scores, not sentiment. All 306 Google Trends component values are null. Source filenames are historical; google_trends_interest.json and normalization code are not included."
   },
   "weekly_timeline": [
     {

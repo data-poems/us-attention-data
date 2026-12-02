@@ -1,15 +1,21 @@
 {
   "dataset_name": "Weekly Regional Attention Timeline",
   "last_updated": "2025-12-20",
-  "source": "Consolidated from Google Trends (google_trends_interest.json), GDELT (gdelt_timeline.json), and Wikipedia (wikipedia_pageviews.json)",
-  "record_count": 51,
+  "source": "Wikipedia and GDELT components with derived regional scores; Google Trends components are entirely null",
+  "record_count": {
+    "weeks": 51,
+    "regions_per_week": 6,
+    "google_trends_components": 306,
+    "null_google_trends_components": 306
+  },
   "fields": {
     "metadata.generated_at": "ISO 8601 timestamp when the data was generated",
-    "metadata.sources": "Array of source data files used",
-    "metadata.note": "Clarification that values are normalized relative attention scores, not sentiment",
+    "metadata.sources": "Historical source filenames; google_trends_interest.json is absent from this repository",
+    "metadata.note": "Missing Google Trends component and provenance limitations",
     "weekly_timeline[].week_start": "Start date of the week",
-    "weekly_timeline[].components": "Breakdown of attention by source (Google Trends, GDELT, Wikipedia)",
-    "weekly_timeline[].regions": "Regional attention scores broken down by world region"
+    "weekly_timeline[].components": "Object keyed by region, each containing google_trends (null), gdelt, and wikipedia",
+    "weekly_timeline[].regions": "Derived regional scores; normalization code is absent"
   },
-  "notes": "Contains 51 weeks of normalized attention scores combining Google Trends search interest, GDELT media coverage, and Wikipedia pageview data. Values are relative (not absolute sentiment). Regional breakdowns show how attention to US-related topics varied across world regions throughout 2025."
+  "notes": "All 306 Google Trends component values are null. The file is not a three-source composite. Wikipedia country labels use language-edition proxies. Raw component values have different units; regional scores are relative and are not sentiment measurements. The original Google Trends input and normalization code are not included.",
+  "date_range": "Week starts: 2024-12-30 to 2025-12-15"
 }

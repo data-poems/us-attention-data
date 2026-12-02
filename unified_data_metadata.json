@@ -18,10 +18,11 @@
     "countries[].code": "ISO country code",
     "countries[].region": "Geographic region classification",
     "countries[].coordinates": "Geographic coordinates [lat, lon]",
-    "countries[].sentiment_timeline": "Time series of sentiment data for the country",
-    "events[]": "Array of 15 major events with sentiment impact data",
-    "sentiment_metrics": "Aggregated sentiment metrics and scoring methodology",
+    "countries[].sentiment_timeline": "Array of year and favorability values, with optional confidence_in_president and note fields; individual source citations are absent",
+    "events[]": "Array of 15 historical event annotations with impact scores and narrative polling claims",
+    "sentiment_metrics": "Two groups of stored favorability and presidential-confidence summaries; calculation methods are absent",
     "regional_aggregates": "Sentiment data aggregated by 4 world regions"
   },
-  "notes": "Comprehensive database tracking how US actions and events impact global sentiment across 17 countries and 4 regions. Includes geographic and temporal data designed for visualization. Version 2.0 schema. Primary data source for the one-year US global sentiment project."
+  "notes": "Polling summaries and historical event annotations for 17 countries and 4 regions. Country timeline years vary from 2003 to 2025; 15 event annotations date from 1954-06-18 to 2023-10-07. Impact scores and polling values are not independently verified. Precise study citations, methods, and redistribution permissions are missing; institution names alone do not substantiate values.",
+  "provenance_status": "Unverified source-level citations and permissions; see README.md#license-and-provenance"
 }

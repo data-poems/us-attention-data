@@ -1,22 +1,35 @@
 {
-  "dataset_name": "Wikipedia Pageviews Trends",
-  "last_updated": "2026-01-19",
-  "source": "Wikimedia REST API (Pageviews)",
+  "dataset_name": "Wikipedia Pageviews by Language-Edition Proxy",
+  "last_updated": "2025-12-20",
+  "source": "Wikimedia Pageviews API",
   "api_url": "https://wikimedia.org/api/rest_v1",
   "record_count": {
-    "trending_articles": 500,
-    "event_articles": 10
+    "country_labels": 44,
+    "language_editions": 20,
+    "requested_article_titles": 8,
+    "daily_records": 27414,
+    "weekly_records": 2145,
+    "recorded_article_request_errors": 247
   },
-  "date_range": "Last 90 days",
+  "date_range": {
+    "daily_records": "2025-01-01 to 2025-12-19",
+    "week_starts": "2024-12-30 to 2025-12-15"
+  },
   "fields": {
-    "article": "Wikipedia article title",
-    "total_views": "Total pageviews over analysis period",
-    "days_in_top_100": "Number of days article appeared in top 100",
-    "peak_views": "Maximum daily pageviews",
-    "avg_daily_views": "Average daily pageviews",
-    "timeline": "Array of daily pageview counts with dates"
+    "metadata.source": "Recorded API name",
+    "metadata.timeframe": "Requested window, not actual coverage",
+    "metadata.articles": "Eight requested article titles; not all requests succeeded",
+    "metadata.generated_at": "Recorded collection timestamp",
+    "metadata.note": "Language-edition proxy limitation",
+    "countries": "Object keyed by 44 country labels",
+    "countries.*.name": "Country label, not reader location",
+    "countries.*.region": "Region label",
+    "countries.*.project": "Wikipedia language edition; shared by multiple country labels",
+    "countries.*.weekly_total[]": "Weekly aggregate with week_start and views; can be empty",
+    "countries.*.articles": "Object keyed by available article title",
+    "countries.*.articles.*[]": "Daily record with date and views",
+    "countries.*.errors[]": "Failed request with article and error"
   },
-  "notes": "Wikipedia pageview data from Wikimedia REST API. Data available from July 2015 onwards. Trending articles are based on aggregated views over last 30 days. Event articles track major topics that spike during news events.",
-  "api_key_required": false,
-  "rate_limits": "5000 requests per hour per IP"
+  "notes": "Language editions are proxies, not country-level reader measurements. Multiple country labels reuse editions. Coverage varies; do not treat missing articles as zero views or sum country labels as independent audiences.",
+  "api_key_required": false
 }

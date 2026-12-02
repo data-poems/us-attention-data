@@ -1,10 +1,10 @@
 {
   "metadata": {
     "title": "Weekly Google Search Trends - Trump's Second Term",
-    "period": "January 6, 2025 - November 17, 2025",
-    "description": "Top Google search trends: US vs Global topics tracked weekly during Trump's second presidency",
+    "period": "January 6, 2025 - December 14, 2025",
+    "description": "Curated weekly US and global search-topic summaries and intensity annotations, not raw API rankings",
     "source": "Google Trends, Wikipedia Events, News Research",
-    "total_weeks": 45,
+    "total_weeks": 49,
     "data_collection_method": "Curated from major news events, Google Trends data, and search pattern analysis"
   },
   "weeks": [

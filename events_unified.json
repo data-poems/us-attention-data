@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "version": "3.0",
+    "version": "3.1",
     "last_updated": "2025-12-19",
     "sources": [
       "unified_data.json",
@@ -8,7 +8,10 @@
       "events.json",
       "weekly_trends.json"
     ],
-    "total_events": 177
+    "total_events": 34,
+    "total_scenarios": 143,
+    "total_records": 177,
+    "note": "events contains annotations not marked hypothetical; these are not independently verified observations. scenarios contains explicitly hypothetical records and must not be treated as observed measurements. Original source filenames are historical provenance; some are not included in this repository."
   },
   "events": [
     {
@@ -400,6 +403,443 @@
       ],
       "week": 8
     },
+    {
+      "id": "evt_012",
+      "week": 5,
+      "name": "Super Bowl LIX",
+      "category": "sports",
+      "tags": [
+        "football",
+        "nfl",
+        "super-bowl"
+      ],
+      "region": "US",
+      "impact": 30,
+      "sigma": 2,
+      "type": "Friction",
+      "sentiment": 0.5,
+      "searchVolume": 100,
+      "regions": {
+        "us": {
+          "impact": 30,
+          "sentiment": 0.5
+        }
+      }
+    },
+    {
+      "id": "evt_024",
+      "week": 9,
+      "name": "Trump-Zelenskyy Meeting",
+      "category": "political",
+      "tags": [
+        "ukraine",
+        "diplomacy",
+        "trump"
+      ],
+      "region": "EU",
+      "impact": 70,
+      "sigma": 4,
+      "type": "Friction",
+      "sentiment": -0.5,
+      "searchVolume": 80,
+      "regions": {
+        "eu": {
+          "impact": 70,
+          "sentiment": -0.5
+        }
+      }
+    },
+    {
+      "id": "evt_034",
+      "week": 14,
+      "name": "Liberation Day Tariffs",
+      "category": "economic",
+      "tags": [
+        "tariffs",
+        "trade-war",
+        "trump"
+      ],
+      "region": "Global",
+      "impact": 95,
+      "sigma": 4,
+      "type": "Friction",
+      "sentiment": -0.8,
+      "searchVolume": 85,
+      "regions": {
+        "global": {
+          "impact": 95,
+          "sentiment": -0.8
+        }
+      }
+    },
+    {
+      "id": "evt_043",
+      "week": 18,
+      "name": "Cannes Film Festival",
+      "category": "cultural",
+      "tags": [
+        "entertainment",
+        "film",
+        "festival"
+      ],
+      "region": "EU",
+      "impact": 20,
+      "sigma": 2,
+      "type": "Friction",
+      "sentiment": 0.3,
+      "searchVolume": 55,
+      "regions": {
+        "eu": {
+          "impact": 20,
+          "sentiment": 0.3
+        }
+      }
+    },
+    {
+      "id": "evt_054",
+      "week": 23,
+      "name": "Iran Strikes Authorized",
+      "category": "conflict",
+      "tags": [
+        "iran",
+        "military",
+        "middle-east"
+      ],
+      "region": "Global",
+      "impact": 85,
+      "sigma": 4,
+      "type": "Friction",
+      "sentiment": -0.7,
+      "searchVolume": 80,
+      "regions": {
+        "global": {
+          "impact": 85,
+          "sentiment": -0.7
+        }
+      }
+    },
+    {
+      "id": "evt_064",
+      "week": 27,
+      "name": "France Outdoor Smoking Ban",
+      "category": "health",
+      "tags": [
+        "health-policy",
+        "france"
+      ],
+      "region": "EU",
+      "impact": 30,
+      "sigma": 2,
+      "type": "Friction",
+      "sentiment": 0.1,
+      "searchVolume": 40,
+      "regions": {
+        "eu": {
+          "impact": 30,
+          "sentiment": 0.1
+        }
+      }
+    },
+    {
+      "id": "evt_072",
+      "week": 31,
+      "name": "EU AI Act GPAI Rules",
+      "category": "tech",
+      "tags": [
+        "ai",
+        "regulation",
+        "eu"
+      ],
+      "region": "EU",
+      "impact": 60,
+      "sigma": 4,
+      "type": "Friction",
+      "sentiment": -0.3,
+      "searchVolume": 50,
+      "regions": {
+        "eu": {
+          "impact": 60,
+          "sentiment": -0.3
+        }
+      }
+    },
+    {
+      "id": "evt_082",
+      "week": 36,
+      "name": "Government Shutdown Threat",
+      "category": "political",
+      "tags": [
+        "budget",
+        "shutdown",
+        "congress"
+      ],
+      "region": "US",
+      "impact": 55,
+      "sigma": 3,
+      "type": "Friction",
+      "sentiment": -0.5,
+      "searchVolume": 65,
+      "regions": {
+        "us": {
+          "impact": 55,
+          "sentiment": -0.5
+        }
+      }
+    },
+    {
+      "id": "evt_091",
+      "week": 40,
+      "name": "Nobel Prize Week",
+      "category": "cultural",
+      "tags": [
+        "nobel",
+        "awards",
+        "science"
+      ],
+      "region": "Global",
+      "impact": 25,
+      "sigma": 3,
+      "type": "Friction",
+      "sentiment": 0.3,
+      "searchVolume": 60,
+      "regions": {
+        "global": {
+          "impact": 25,
+          "sentiment": 0.3
+        }
+      }
+    },
+    {
+      "id": "evt_101",
+      "week": 45,
+      "name": "Black Friday",
+      "category": "economic",
+      "tags": [
+        "retail",
+        "consumer",
+        "shopping"
+      ],
+      "region": "Global",
+      "impact": 30,
+      "sigma": 2,
+      "type": "Friction",
+      "sentiment": 0.3,
+      "searchVolume": 100,
+      "regions": {
+        "global": {
+          "impact": 30,
+          "sentiment": 0.3
+        }
+      }
+    },
+    {
+      "id": "evt_111",
+      "week": 49,
+      "name": "US-UK Pharma Deal",
+      "category": "economic",
+      "tags": [
+        "pharma",
+        "trade",
+        "uk"
+      ],
+      "region": "EU",
+      "impact": 40,
+      "sigma": 3,
+      "type": "Friction",
+      "sentiment": -0.2,
+      "searchVolume": 35,
+      "regions": {
+        "eu": {
+          "impact": 40,
+          "sentiment": -0.2
+        }
+      }
+    },
+    {
+      "id": "evt_122",
+      "week": 3,
+      "name": "CES 2025",
+      "category": "tech",
+      "tags": [
+        "ces",
+        "tech-event",
+        "consumer-electronics"
+      ],
+      "region": "Global",
+      "impact": 25,
+      "sigma": 2,
+      "type": "Friction",
+      "sentiment": 0.3,
+      "searchVolume": 70,
+      "regions": {
+        "global": {
+          "impact": 25,
+          "sentiment": 0.3
+        }
+      }
+    },
+    {
+      "id": "evt_128",
+      "week": 4,
+      "name": "OPEC+ Production Cut",
+      "category": "economic",
+      "tags": [
+        "oil",
+        "opec",
+        "energy"
+      ],
+      "region": "Global",
+      "impact": 50,
+      "sigma": 3,
+      "type": "Friction",
+      "sentiment": -0.4,
+      "searchVolume": 45,
+      "regions": {
+        "global": {
+          "impact": 50,
+          "sentiment": -0.4
+        }
+      }
+    },
+    {
+      "id": "evt_134",
+      "week": 7,
+      "name": "Brazil Carnival",
+      "category": "cultural",
+      "tags": [
+        "carnival",
+        "brazil",
+        "festival"
+      ],
+      "region": "South America",
+      "impact": 25,
+      "sigma": 2,
+      "type": "Friction",
+      "sentiment": 0.5,
+      "searchVolume": 70,
+      "regions": {
+        "south_america": {
+          "impact": 25,
+          "sentiment": 0.5
+        }
+      }
+    },
+    {
+      "id": "evt_139",
+      "week": 9,
+      "name": "North Korea Missile Test",
+      "category": "conflict",
+      "tags": [
+        "north-korea",
+        "missiles",
+        "security"
+      ],
+      "region": "APAC",
+      "impact": 65,
+      "sigma": 3,
+      "type": "Friction",
+      "sentiment": -0.6,
+      "searchVolume": 70,
+      "regions": {
+        "apac": {
+          "impact": 65,
+          "sentiment": -0.6
+        }
+      }
+    },
+    {
+      "id": "evt_145",
+      "week": 5,
+      "name": "Germany Coalition Crisis",
+      "category": "political",
+      "tags": [
+        "germany",
+        "politics",
+        "coalition"
+      ],
+      "region": "EU",
+      "impact": 55,
+      "sigma": 3,
+      "type": "Friction",
+      "sentiment": -0.5,
+      "searchVolume": 50,
+      "regions": {
+        "eu": {
+          "impact": 55,
+          "sentiment": -0.5
+        }
+      }
+    },
+    {
+      "id": "evt_151",
+      "week": 6,
+      "name": "Syria Stabilization Talks",
+      "category": "conflict",
+      "tags": [
+        "syria",
+        "diplomacy"
+      ],
+      "region": "Global",
+      "impact": 45,
+      "sigma": 3,
+      "type": "Friction",
+      "sentiment": -0.3,
+      "searchVolume": 40,
+      "regions": {
+        "global": {
+          "impact": 45,
+          "sentiment": -0.3
+        }
+      }
+    },
+    {
+      "id": "evt_156",
+      "week": 10,
+      "name": "WHO Pandemic Preparedness Report",
+      "category": "health",
+      "tags": [
+        "who",
+        "pandemic",
+        "health"
+      ],
+      "region": "Global",
+      "impact": 35,
+      "sigma": 3,
+      "type": "Friction",
+      "sentiment": -0.2,
+      "searchVolume": 40,
+      "regions": {
+        "global": {
+          "impact": 35,
+          "sentiment": -0.2
+        }
+      }
+    },
+    {
+      "id": "evt_159",
+      "week": 8,
+      "name": "Arctic Ice Report",
+      "category": "environmental",
+      "tags": [
+        "arctic",
+        "climate",
+        "ice"
+      ],
+      "region": "Global",
+      "impact": 35,
+      "sigma": 3,
+      "type": "Friction",
+      "sentiment": -0.3,
+      "searchVolume": 40,
+      "regions": {
+        "global": {
+          "impact": 35,
+          "sentiment": -0.3
+        }
+      }
+    }
+  ],
+  "scenarios": [
     {
       "id": "evt_001",
       "name": "New Year Global Markets Open",
@@ -3335,441 +3775,6 @@
       "source": "cycles_scenario_db",
       "is_hypothetical": true,
       "week": 38
-    },
-    {
-      "id": "evt_012",
-      "week": 5,
-      "name": "Super Bowl LIX",
-      "category": "sports",
-      "tags": [
-        "football",
-        "nfl",
-        "super-bowl"
-      ],
-      "region": "US",
-      "impact": 30,
-      "sigma": 2,
-      "type": "Friction",
-      "sentiment": 0.5,
-      "searchVolume": 100,
-      "regions": {
-        "us": {
-          "impact": 30,
-          "sentiment": 0.5
-        }
-      }
-    },
-    {
-      "id": "evt_024",
-      "week": 9,
-      "name": "Trump-Zelenskyy Meeting",
-      "category": "political",
-      "tags": [
-        "ukraine",
-        "diplomacy",
-        "trump"
-      ],
-      "region": "EU",
-      "impact": 70,
-      "sigma": 4,
-      "type": "Friction",
-      "sentiment": -0.5,
-      "searchVolume": 80,
-      "regions": {
-        "eu": {
-          "impact": 70,
-          "sentiment": -0.5
-        }
-      }
-    },
-    {
-      "id": "evt_034",
-      "week": 14,
-      "name": "Liberation Day Tariffs",
-      "category": "economic",
-      "tags": [
-        "tariffs",
-        "trade-war",
-        "trump"
-      ],
-      "region": "Global",
-      "impact": 95,
-      "sigma": 4,
-      "type": "Friction",
-      "sentiment": -0.8,
-      "searchVolume": 85,
-      "regions": {
-        "global": {
-          "impact": 95,
-          "sentiment": -0.8
-        }
-      }
-    },
-    {
-      "id": "evt_043",
-      "week": 18,
-      "name": "Cannes Film Festival",
-      "category": "cultural",
-      "tags": [
-        "entertainment",
-        "film",
-        "festival"
-      ],
-      "region": "EU",
-      "impact": 20,
-      "sigma": 2,
-      "type": "Friction",
-      "sentiment": 0.3,
-      "searchVolume": 55,
-      "regions": {
-        "eu": {
-          "impact": 20,
-          "sentiment": 0.3
-        }
-      }
-    },
-    {
-      "id": "evt_054",
-      "week": 23,
-      "name": "Iran Strikes Authorized",
-      "category": "conflict",
-      "tags": [
-        "iran",
-        "military",
-        "middle-east"
-      ],
-      "region": "Global",
-      "impact": 85,
-      "sigma": 4,
-      "type": "Friction",
-      "sentiment": -0.7,
-      "searchVolume": 80,
-      "regions": {
-        "global": {
-          "impact": 85,
-          "sentiment": -0.7
-        }
-      }
-    },
-    {
-      "id": "evt_064",
-      "week": 27,
-      "name": "France Outdoor Smoking Ban",
-      "category": "health",
-      "tags": [
-        "health-policy",
-        "france"
-      ],
-      "region": "EU",
-      "impact": 30,
-      "sigma": 2,
-      "type": "Friction",
-      "sentiment": 0.1,
-      "searchVolume": 40,
-      "regions": {
-        "eu": {
-          "impact": 30,
-          "sentiment": 0.1
-        }
-      }
-    },
-    {
-      "id": "evt_072",
-      "week": 31,
-      "name": "EU AI Act GPAI Rules",
-      "category": "tech",
-      "tags": [
-        "ai",
-        "regulation",
-        "eu"
-      ],
-      "region": "EU",
-      "impact": 60,
-      "sigma": 4,
-      "type": "Friction",
-      "sentiment": -0.3,
-      "searchVolume": 50,
-      "regions": {
-        "eu": {
-          "impact": 60,
-          "sentiment": -0.3
-        }
-      }
-    },
-    {
-      "id": "evt_082",
-      "week": 36,
-      "name": "Government Shutdown Threat",
-      "category": "political",
-      "tags": [
-        "budget",
-        "shutdown",
-        "congress"
-      ],
-      "region": "US",
-      "impact": 55,
-      "sigma": 3,
-      "type": "Friction",
-      "sentiment": -0.5,
-      "searchVolume": 65,
-      "regions": {
-        "us": {
-          "impact": 55,
-          "sentiment": -0.5
-        }
-      }
-    },
-    {
-      "id": "evt_091",
-      "week": 40,
-      "name": "Nobel Prize Week",
-      "category": "cultural",
-      "tags": [
-        "nobel",
-        "awards",
-        "science"
-      ],
-      "region": "Global",
-      "impact": 25,
-      "sigma": 3,
-      "type": "Friction",
-      "sentiment": 0.3,
-      "searchVolume": 60,
-      "regions": {
-        "global": {
-          "impact": 25,
-          "sentiment": 0.3
-        }
-      }
-    },
-    {
-      "id": "evt_101",
-      "week": 45,
-      "name": "Black Friday",
-      "category": "economic",
-      "tags": [
-        "retail",
-        "consumer",
-        "shopping"
-      ],
-      "region": "Global",
-      "impact": 30,
-      "sigma": 2,
-      "type": "Friction",
-      "sentiment": 0.3,
-      "searchVolume": 100,
-      "regions": {
-        "global": {
-          "impact": 30,
-          "sentiment": 0.3
-        }
-      }
-    },
-    {
-      "id": "evt_111",
-      "week": 49,
-      "name": "US-UK Pharma Deal",
-      "category": "economic",
-      "tags": [
-        "pharma",
-        "trade",
-        "uk"
-      ],
-      "region": "EU",
-      "impact": 40,
-      "sigma": 3,
-      "type": "Friction",
-      "sentiment": -0.2,
-      "searchVolume": 35,
-      "regions": {
-        "eu": {
-          "impact": 40,
-          "sentiment": -0.2
-        }
-      }
-    },
-    {
-      "id": "evt_122",
-      "week": 3,
-      "name": "CES 2025",
-      "category": "tech",
-      "tags": [
-        "ces",
-        "tech-event",
-        "consumer-electronics"
-      ],
-      "region": "Global",
-      "impact": 25,
-      "sigma": 2,
-      "type": "Friction",
-      "sentiment": 0.3,
-      "searchVolume": 70,
-      "regions": {
-        "global": {
-          "impact": 25,
-          "sentiment": 0.3
-        }
-      }
-    },
-    {
-      "id": "evt_128",
-      "week": 4,
-      "name": "OPEC+ Production Cut",
-      "category": "economic",
-      "tags": [
-        "oil",
-        "opec",
-        "energy"
-      ],
-      "region": "Global",
-      "impact": 50,
-      "sigma": 3,
-      "type": "Friction",
-      "sentiment": -0.4,
-      "searchVolume": 45,
-      "regions": {
-        "global": {
-          "impact": 50,
-          "sentiment": -0.4
-        }
-      }
-    },
-    {
-      "id": "evt_134",
-      "week": 7,
-      "name": "Brazil Carnival",
-      "category": "cultural",
-      "tags": [
-        "carnival",
-        "brazil",
-        "festival"
-      ],
-      "region": "South America",
-      "impact": 25,
-      "sigma": 2,
-      "type": "Friction",
-      "sentiment": 0.5,
-      "searchVolume": 70,
-      "regions": {
-        "south_america": {
-          "impact": 25,
-          "sentiment": 0.5
-        }
-      }
-    },
-    {
-      "id": "evt_139",
-      "week": 9,
-      "name": "North Korea Missile Test",
-      "category": "conflict",
-      "tags": [
-        "north-korea",
-        "missiles",
-        "security"
-      ],
-      "region": "APAC",
-      "impact": 65,
-      "sigma": 3,
-      "type": "Friction",
-      "sentiment": -0.6,
-      "searchVolume": 70,
-      "regions": {
-        "apac": {
-          "impact": 65,
-          "sentiment": -0.6
-        }
-      }
-    },
-    {
-      "id": "evt_145",
-      "week": 5,
-      "name": "Germany Coalition Crisis",
-      "category": "political",
-      "tags": [
-        "germany",
-        "politics",
-        "coalition"
-      ],
-      "region": "EU",
-      "impact": 55,
-      "sigma": 3,
-      "type": "Friction",
-      "sentiment": -0.5,
-      "searchVolume": 50,
-      "regions": {
-        "eu": {
-          "impact": 55,
-          "sentiment": -0.5
-        }
-      }
-    },
-    {
-      "id": "evt_151",
-      "week": 6,
-      "name": "Syria Stabilization Talks",
-      "category": "conflict",
-      "tags": [
-        "syria",
-        "diplomacy"
-      ],
-      "region": "Global",
-      "impact": 45,
-      "sigma": 3,
-      "type": "Friction",
-      "sentiment": -0.3,
-      "searchVolume": 40,
-      "regions": {
-        "global": {
-          "impact": 45,
-          "sentiment": -0.3
-        }
-      }
-    },
-    {
-      "id": "evt_156",
-      "week": 10,
-      "name": "WHO Pandemic Preparedness Report",
-      "category": "health",
-      "tags": [
-        "who",
-        "pandemic",
-        "health"
-      ],
-      "region": "Global",
-      "impact": 35,
-      "sigma": 3,
-      "type": "Friction",
-      "sentiment": -0.2,
-      "searchVolume": 40,
-      "regions": {
-        "global": {
-          "impact": 35,
-          "sentiment": -0.2
-        }
-      }
-    },
-    {
-      "id": "evt_159",
-      "week": 8,
-      "name": "Arctic Ice Report",
-      "category": "environmental",
-      "tags": [
-        "arctic",
-        "climate",
-        "ice"
-      ],
-      "region": "Global",
-      "impact": 35,
-      "sigma": 3,
-      "type": "Friction",
-      "sentiment": -0.3,
-      "searchVolume": 40,
-      "regions": {
-        "global": {
-          "impact": 35,
-          "sentiment": -0.3
-        }
-      }
     }
   ]
 }
