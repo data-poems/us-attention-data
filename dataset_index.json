@@ -3,175 +3,27 @@
     "created_at": "2026-02-14",
     "updated_at": "2026-12-02",
     "version": "1.0",
-    "total_datasets": 10,
-    "total_size_mb": 4.309,
-    "note": "Static attention snapshots, curated summaries, polling summaries, and hypothetical scenarios"
+    "total_datasets": 0,
+    "total_size_mb": 0,
+    "note": "Metadata only; no data snapshots are distributed because source-specific permissions are undocumented."
   },
-  "categories": {
-    "wikipedia": {
-      "description": "Wikipedia pageview metrics from Wikimedia REST API",
-      "datasets": [
-        {
-          "name": "Wikipedia Pageviews - Language-Edition Proxies",
-          "local_file": "wikipedia_pageviews.json",
-          "source": "Wikimedia REST API",
-          "size_mb": 2.541,
-          "records": "44 country labels, 20 language editions, 8 requested article titles",
-          "last_updated": "2025-12-20",
-          "timeframe": "Daily records: 2025-01-01 to 2025-12-19; week starts: 2024-12-30 to 2025-12-15. Coverage varies by article and edition; errors are retained.",
-          "api_key_required": false,
-          "format": "JSON",
-          "metadata_file": "wikipedia_pageviews_metadata.json"
-        },
-        {
-          "name": "Wikipedia Trending Articles",
-          "local_file": "wikipedia_trending.json",
-          "source": "Wikimedia REST API",
-          "size_mb": 0.256,
-          "records": "500 articles",
-          "last_updated": "2026-01-19",
-          "timeframe": "Dated entries: 2025-12-20 to 2026-01-18; not every article appears every day.",
-          "format": "JSON",
-          "metadata_file": "wikipedia_trending_metadata.json"
-        },
-        {
-          "name": "Wikipedia Event Articles",
-          "local_file": "wikipedia_event_articles.json",
-          "source": "Wikimedia REST API",
-          "size_mb": 0.214,
-          "records": "10 articles, 91 daily records each",
-          "last_updated": "2026-01-19",
-          "timeframe": "2025-10-20 to 2026-01-18.",
-          "format": "JSON",
-          "metadata_file": "wikipedia_event_articles_metadata.json"
-        }
-      ]
-    },
-    "google_trends": {
-      "description": "Google search interest data via pytrends API",
-      "datasets": [
-        {
-          "name": "Google Trends - Full Year Data",
-          "local_file": "trends_data.json",
-          "source": "Google Trends (pytrends)",
-          "size_mb": 0.81,
-          "records": "138 search terms, US region",
-          "last_updated": "2025-12-18",
-          "timeframe": "Dated entries: 2025-01-05 to 2025-12-14. The embedded collection window says 2025-01-06 to 2025-12-18.",
-          "geo": "US",
-          "format": "JSON",
-          "metadata_file": "trends_data_metadata.json"
-        },
-        {
-          "name": "Curated Weekly Search-Topic Summaries",
-          "local_file": "weekly_trends.json",
-          "source": "Google Trends, Wikipedia Events, and news research (curated)",
-          "size_mb": 0.026,
-          "records": "49 curated weekly summaries",
-          "geo": "US",
-          "format": "JSON",
-          "metadata_file": "weekly_trends_metadata.json",
-          "timeframe": "2025-01-06 to 2025-12-14. Topics and intensity scores are curated, not raw API rankings."
-        }
-      ]
-    },
-    "gdelt": {
-      "description": "GDELT 2.1 global event mentions and media coverage",
-      "datasets": [
-        {
-          "name": "GDELT Event Timeline",
-          "local_file": "gdelt_timeline.json",
-          "source": "GDELT 2.1 Doc API",
-          "size_mb": 0.131,
-          "records": "44 country entries; 30 have nonempty weekly data",
-          "last_updated": "2025-12-20",
-          "timeframe": "Week starts: 2024-12-30 to 2025-12-15. Eleven entries have errors and three have empty timelines.",
-          "query": "(\"United States\" OR \"United States of America\")",
-          "format": "JSON",
-          "metadata_file": "gdelt_timeline_metadata.json"
-        },
-        {
-          "name": "GDELT Weekly Events",
-          "local_file": "gdelt_weekly_events.json",
-          "source": "GDELT 2.1 Doc API",
-          "size_mb": 0.158,
-          "records": "245 article records across 53 weekly buckets",
-          "timeframe": "2025-01-01 to 2025-12-31. These are selected article titles and URLs, not total event counts or tone scores.",
-          "format": "JSON",
-          "metadata_file": "gdelt_weekly_events_metadata.json"
-        }
-      ]
-    },
-    "unified": {
-      "description": "Event annotations, hypothetical scenarios, polling summaries, and partial attention composites",
-      "datasets": [
-        {
-          "name": "Events Unified",
-          "local_file": "events_unified.json",
-          "source": "Event annotations and separate hypothetical scenarios",
-          "size_mb": 0.089,
-          "records": "34 event annotations and 143 separate hypothetical scenarios",
-          "format": "JSON",
-          "metadata_file": "events_unified_metadata.json",
-          "timeframe": "Dated annotations: 1954-06-18 to 2023-10-07; 19 other annotations have only week numbers. Scenarios: 2025-01-01 to 2025-12-24."
-        },
-        {
-          "name": "Unified Data",
-          "local_file": "unified_data.json",
-          "source": "Polling summaries and historical event annotations; source citations incomplete",
-          "size_mb": 0.027,
-          "records": "17 countries, 15 historical event annotations, 2 metric groups, 4 regions",
-          "format": "JSON",
-          "metadata_file": "unified_data_metadata.json",
-          "timeframe": "Country timeline years vary from 2003 to 2025; event dates run from 1954-06-18 to 2023-10-07. Polling citations are incomplete."
-        },
-        {
-          "name": "Weekly Attention Timeline",
-          "local_file": "weekly_attention_timeline.json",
-          "source": "Multi-source aggregation",
-          "size_mb": 0.057,
-          "format": "JSON",
-          "metadata_file": "weekly_attention_timeline_metadata.json",
-          "records": "51 weekly entries across 6 regions",
-          "timeframe": "Week starts: 2024-12-30 to 2025-12-15. All 306 Google Trends component values are null."
-        }
-      ]
-    }
-  },
-  "api_sources": {
-    "wikimedia": {
-      "name": "Wikimedia REST API",
-      "url": "https://wikimedia.org/api/rest_v1",
-      "docs": "https://wikimedia.org/api/rest_v1/#!/Pageviews_data",
-      "auth": "None required",
-      "license": "Source-specific redistribution permissions are not verified; see README.md#license-and-provenance"
-    },
-    "google_trends": {
-      "name": "Google Trends via pytrends",
-      "package": "pytrends",
-      "docs": "https://github.com/GeneralMills/pytrends",
-      "auth": "None required",
-      "license": "Source-specific redistribution permissions are not verified; see README.md#license-and-provenance"
-    },
-    "gdelt": {
-      "name": "GDELT 2.1 Doc API",
-      "url": "https://api.gdeltproject.org/api/v2/doc/doc",
-      "docs": "https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/",
-      "auth": "None required",
-      "license": "Source-specific redistribution permissions are not verified; see README.md#license-and-provenance"
-    }
-  },
+  "categories": {},
+  "api_sources": {},
   "usage_notes": {
-    "loading_data": "Use json.load() for nested JSON; construct tables from the desired nested arrays",
-    "metadata_files": "Each dataset has a companion *_metadata.json file with field descriptions and provenance",
-    "timeframes": "Coverage varies by file; see dataset timeframe fields",
-    "updates": "Static snapshots; collection and transformation code is not included",
-    "visualizations": [
-      "One-Year US Global Sentiment (dr.eamer.dev/datavis/one-year)",
-      "Trends 2025 (dr.eamer.dev/datavis/trends-2025)",
-      "Wikipedia Attention Analytics (dr.eamer.dev/datavis/wiki-attention)"
-    ],
-    "hypothetical_records": "events_unified.json separates 34 annotations in events from 143 hypothetical records in scenarios; neither is certified as observed measurements",
-    "missing_components": "All 306 Google Trends components in weekly_attention_timeline.json are null"
-  }
+    "metadata_files": "The 10 companion metadata files describe omitted snapshots. record_count is zero; historical_record_count and fields document the former contents and schema.",
+    "loading_data": "No data snapshots or executable collection pipeline are included. Read metadata with json.load().",
+    "licensing": "See README.md#license-and-provenance for the excluded source material and requirements for restoring it."
+  },
+  "metadata_files": [
+    "events_unified_metadata.json",
+    "gdelt_timeline_metadata.json",
+    "gdelt_weekly_events_metadata.json",
+    "trends_data_metadata.json",
+    "unified_data_metadata.json",
+    "weekly_attention_timeline_metadata.json",
+    "weekly_trends_metadata.json",
+    "wikipedia_event_articles_metadata.json",
+    "wikipedia_pageviews_metadata.json",
+    "wikipedia_trending_metadata.json"
+  ]
 }

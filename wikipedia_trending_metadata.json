@@ -2,7 +2,6 @@
   "dataset_name": "Wikipedia Trending Articles",
   "last_updated": "2026-01-22",
   "source": "Wikimedia REST API (Pageviews)",
-  "record_count": 500,
   "fields": {
     "title": "Wikipedia article title",
     "total_views": "Total accumulated pageviews over the analysis period",
@@ -10,5 +9,13 @@
     "peak_views": "Maximum single-day pageview count",
     "daily_views": "Array or object of daily pageview counts"
   },
-  "notes": "Top 500 trending Wikipedia articles ranked by total pageviews. Includes persistence metrics (days_in_top_100) to distinguish sustained interest from single-day spikes. Companion dataset to wikipedia_event_articles.json."
+  "notes": "This metadata describes an omitted snapshot. Top 500 trending Wikipedia articles ranked by total pageviews. Includes persistence metrics (days_in_top_100) to distinguish sustained interest from single-day spikes. Companion dataset to wikipedia_event_articles.json.",
+  "historical_record_count": 500,
+  "record_count": 0,
+  "availability": {
+    "status": "not_distributed",
+    "reason": "Source-specific redistribution permissions are not documented in this repository.",
+    "data_file": null,
+    "schema_scope": "Field descriptions and historical counts describe the omitted snapshot, not available records."
+  }
 }

@@ -2,11 +2,6 @@
   "dataset_name": "Event Annotations and Hypothetical Scenarios",
   "last_updated": "2025-12-19",
   "source": "Consolidated from unified_data.json, events-database.js, events.json, and weekly_trends.json",
-  "record_count": {
-    "events": 34,
-    "scenarios": 143,
-    "total": 177
-  },
   "fields": {
     "metadata.version": "Schema version (3.1)",
     "metadata.last_updated": "Date of last data update",
@@ -33,5 +28,17 @@
     "scenarios[].source": "Original scenario source identifier",
     "scenarios[].date": "Scenario date, not an observation timestamp"
   },
-  "notes": "The events array holds 34 annotations not marked hypothetical: 15 dated historical annotations and 19 undated annotations with week numbers. Absence of a hypothetical flag does not establish authenticity. The scenarios array holds all 143 explicitly hypothetical records. Impact and sentiment fields are annotations, not validated measurements. Historical source filenames include files absent from this repository."
+  "notes": "This metadata describes an omitted snapshot. The events array holds 34 annotations not marked hypothetical: 15 dated historical annotations and 19 undated annotations with week numbers. Absence of a hypothetical flag does not establish authenticity. The scenarios array holds all 143 explicitly hypothetical records. Impact and sentiment fields are annotations, not validated measurements. Historical source filenames include files absent from this repository.",
+  "historical_record_count": {
+    "events": 34,
+    "scenarios": 143,
+    "total": 177
+  },
+  "record_count": 0,
+  "availability": {
+    "status": "not_distributed",
+    "reason": "Source-level citations and redistribution permissions are incomplete, including the inputs for hypothetical scenarios.",
+    "data_file": null,
+    "schema_scope": "Field descriptions and historical counts describe the omitted snapshot, not available records."
+  }
 }

@@ -2,7 +2,6 @@
   "dataset_name": "Weekly Google Search Trends - Trump's Second Term",
   "last_updated": "2026-01-15",
   "source": "Google Trends, Wikipedia Events, News Research",
-  "record_count": 49,
   "fields": {
     "metadata.title": "Dataset title",
     "metadata.period": "Coverage period (January 6, 2025 - December 14, 2025)",
@@ -22,5 +21,13 @@
     "weeks[].top_search_global": "Top trending search term globally for this week",
     "weeks[].global_category": "Category classification of the top global search"
   },
-  "notes": "Curated weekly dataset of top Google search trends comparing US vs. global search topics during Trump's second presidency. Each week includes narrative context, intensity scores, and category classifications. Used by the weekly-searches and trends-2025 visualizations."
+  "notes": "This metadata describes an omitted snapshot. Curated weekly dataset of top Google search trends comparing US vs. global search topics during Trump's second presidency. Each week includes narrative context, intensity scores, and category classifications. Used by the weekly-searches and trends-2025 visualizations.",
+  "historical_record_count": 49,
+  "record_count": 0,
+  "availability": {
+    "status": "not_distributed",
+    "reason": "Source-specific redistribution permissions are not documented in this repository.",
+    "data_file": null,
+    "schema_scope": "Field descriptions and historical counts describe the omitted snapshot, not available records."
+  }
 }

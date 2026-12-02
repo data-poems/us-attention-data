@@ -3,14 +3,6 @@
   "last_updated": "2025-12-20",
   "source": "Wikimedia Pageviews API",
   "api_url": "https://wikimedia.org/api/rest_v1",
-  "record_count": {
-    "country_labels": 44,
-    "language_editions": 20,
-    "requested_article_titles": 8,
-    "daily_records": 27414,
-    "weekly_records": 2145,
-    "recorded_article_request_errors": 247
-  },
   "date_range": {
     "daily_records": "2025-01-01 to 2025-12-19",
     "week_starts": "2024-12-30 to 2025-12-15"
@@ -30,6 +22,21 @@
     "countries.*.articles.*[]": "Daily record with date and views",
     "countries.*.errors[]": "Failed request with article and error"
   },
-  "notes": "Language editions are proxies, not country-level reader measurements. Multiple country labels reuse editions. Coverage varies; do not treat missing articles as zero views or sum country labels as independent audiences.",
-  "api_key_required": false
+  "notes": "This metadata describes an omitted snapshot. Language editions are proxies, not country-level reader measurements. Multiple country labels reuse editions. Coverage varies; do not treat missing articles as zero views or sum country labels as independent audiences.",
+  "api_key_required": false,
+  "historical_record_count": {
+    "country_labels": 44,
+    "language_editions": 20,
+    "requested_article_titles": 8,
+    "daily_records": 27414,
+    "weekly_records": 2145,
+    "recorded_article_request_errors": 247
+  },
+  "record_count": 0,
+  "availability": {
+    "status": "not_distributed",
+    "reason": "Source-specific redistribution permissions are not documented in this repository.",
+    "data_file": null,
+    "schema_scope": "Field descriptions and historical counts describe the omitted snapshot, not available records."
+  }
 }

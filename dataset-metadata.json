@@ -1,14 +1,18 @@
 {
   "title": "US Attention Data",
   "id": "lucassteuber/us-attention-data",
-  "licenses": [],
-  "subtitle": "Static attention snapshots, curated event annotations, and polling summaries",
-  "description": "Coverage varies by file. Wikipedia country labels use language-edition proxies; weekly trends are curated; all 306 Google Trends components in the weekly composite are null. events_unified.json separates 34 event annotations from 143 explicitly hypothetical scenarios. Polling sources lack precise citations and redistribution documentation. See README.md for per-file coverage and provenance limits.",
+  "licenses": [
+    {
+      "name": "mit"
+    }
+  ],
+  "subtitle": "Schema and provenance metadata; no data snapshots included",
+  "description": "Metadata only. Source-specific redistribution permissions could not be established from the repository, so no snapshots are distributed. Companion metadata retains source attributions, schema descriptions, and historical counts. See README.md for source-level limitations.",
   "isPrivate": false,
   "version": "1.0.0",
   "created": "2026-02-14",
   "updated": "2026-12-02",
-  "license": null,
+  "license": "MIT",
   "keywords": [
     "attention-metrics",
     "wikipedia",
@@ -30,58 +34,35 @@
     "Political Science",
     "Digital Humanities"
   ],
-  "sources": [
-    {
-      "name": "Wikimedia REST API",
-      "url": "https://wikimedia.org/api/rest_v1",
-      "license": "Source-specific redistribution permissions are not verified; see README.md#license-and-provenance"
-    },
-    {
-      "name": "Google Trends",
-      "package": "pytrends",
-      "url": "https://github.com/GeneralMills/pytrends",
-      "license": "Source-specific redistribution permissions are not verified; see README.md#license-and-provenance"
-    },
-    {
-      "name": "GDELT 2.1 Doc API",
-      "url": "https://api.gdeltproject.org/api/v2/doc/doc",
-      "license": "Source-specific redistribution permissions are not verified; see README.md#license-and-provenance"
-    },
-    {
-      "name": "Pew Research Center, Gallup, Morning Consult, and unspecified academic sources",
-      "citation_status": "Individual study citations, methods, and permissions are missing"
-    }
-  ],
+  "sources": [],
   "stats": {
-    "json_files": 23,
-    "data_files": 10,
+    "json_files": 13,
+    "data_files": 0,
     "companion_metadata_files": 10,
     "collection_catalogs": 3,
-    "total_data_size_mb": 4.309,
-    "date_range": "Varies by file; see attention_metadata.json",
-    "geographic_coverage": "Wikipedia: 44 country labels mapped to 20 editions; GDELT: 44 country entries with gaps; polling: 17 countries"
+    "total_data_size_mb": 0,
+    "date_range": null,
+    "geographic_coverage": null
   },
   "files": {
-    "data": [
-      "wikipedia_pageviews.json",
-      "wikipedia_event_articles.json",
-      "wikipedia_trending.json",
-      "trends_data.json",
-      "weekly_trends.json",
-      "gdelt_timeline.json",
-      "gdelt_weekly_events.json",
-      "events_unified.json",
-      "weekly_attention_timeline.json",
-      "unified_data.json"
-    ],
+    "data": [],
     "documentation": [
       "README.md",
       "HUGGINGFACE_README.md",
       "LICENSE",
-      "docs/DATA_VALIDATION_REPORT.md",
       "attention_metadata.json",
       "dataset_index.json",
-      "dataset-metadata.json"
+      "dataset-metadata.json",
+      "events_unified_metadata.json",
+      "gdelt_timeline_metadata.json",
+      "gdelt_weekly_events_metadata.json",
+      "trends_data_metadata.json",
+      "unified_data_metadata.json",
+      "weekly_attention_timeline_metadata.json",
+      "weekly_trends_metadata.json",
+      "wikipedia_event_articles_metadata.json",
+      "wikipedia_pageviews_metadata.json",
+      "wikipedia_trending_metadata.json"
     ],
     "notebooks": [
       "demo_notebook.ipynb",
@@ -90,29 +71,12 @@
     "scripts": []
   },
   "usage": {
-    "python": "import json\nwith open(\"wikipedia_pageviews.json\", encoding=\"utf-8\") as f:\n    data = json.load(f)",
-    "pandas": "import json\nimport pandas as pd\nwith open(\"trends_data.json\", encoding=\"utf-8\") as f:\n    data = json.load(f)\ndf = pd.DataFrame(data[\"terms\"][\"4th of July\"][\"data\"])"
+    "python": "import json\nwith open(\"dataset_index.json\", encoding=\"utf-8\") as f:\n    catalog = json.load(f)\nprint(catalog[\"metadata_files\"])"
   },
-  "visualizations": [
-    {
-      "title": "One-Year US Global Sentiment",
-      "url": "https://dr.eamer.dev/datavis/one-year",
-      "uses": "gdelt_timeline.json"
-    },
-    {
-      "title": "Trends 2025",
-      "url": "https://dr.eamer.dev/datavis/trends-2025",
-      "uses": "trends_data.json"
-    },
-    {
-      "title": "Wikipedia Attention Analytics",
-      "url": "https://dr.eamer.dev/datavis/wiki-attention",
-      "uses": "wikipedia_pageviews.json"
-    }
-  ],
+  "visualizations": [],
   "citations": {
-    "bibtex": "@dataset{steuber2026attention,\n  title={US Attention Data: Digital Attention Metrics from Wikipedia, Google Trends, and GDELT},\n  author={Steuber, Luke},\n  year={2026},\n  publisher={GitHub/HuggingFace},\n  url={https://github.com/data-poems/us-attention-data}\n}",
-    "apa": "Steuber, L. (2026). US Attention Data: Digital Attention Metrics from Wikipedia, Google Trends, and GDELT. Retrieved from https://github.com/data-poems/us-attention-data"
+    "bibtex": "@misc{steuber2026attention,\n  title={US Attention Data: Schema and Provenance Metadata},\n  author={Steuber, Luke},\n  year={2026},\n  publisher={GitHub},\n  url={https://github.com/data-poems/us-attention-data}\n}",
+    "apa": "Steuber, L. (2026). US Attention Data: Schema and Provenance Metadata. https://github.com/data-poems/us-attention-data"
   },
   "publishing": {
     "github": {
@@ -128,5 +92,5 @@
       "url": "https://www.kaggle.com/datasets/lucassteuber/us-attention-data"
     }
   },
-  "license_scope": "MIT applies to original code and documentation only; no aggregate third-party data license has been verified. See README.md#license-and-provenance"
+  "license_scope": "MIT applies to original code and documentation, including schema metadata. Third-party snapshots are not distributed; no third-party redistribution rights are granted."
 }

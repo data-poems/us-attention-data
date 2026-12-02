@@ -2,7 +2,6 @@
   "dataset_name": "Google Trends Search Interest Data",
   "last_updated": "2025-12-18",
   "source": "Google Trends via pytrends API",
-  "record_count": 138,
   "fields": {
     "generated_at": "ISO 8601 timestamp when the data was fetched",
     "timeframe": "Date range of the data collection period",
@@ -13,5 +12,13 @@
     "terms.*.related_queries": "Related search queries for this term",
     "terms.*.metadata": "Additional metadata about the term's trends"
   },
-  "notes": "Contains 138 search terms tracked over the period 2025-01-06 to 2025-12-18 for the US region. Each term includes a timeline of relative search interest (0-100 scale) and related queries. Used by the trends-2025 visualization project."
+  "notes": "This metadata describes an omitted snapshot. Contains 138 search terms tracked over the period 2025-01-06 to 2025-12-18 for the US region. Each term includes a timeline of relative search interest (0-100 scale) and related queries. Used by the trends-2025 visualization project.",
+  "historical_record_count": 138,
+  "record_count": 0,
+  "availability": {
+    "status": "not_distributed",
+    "reason": "Source-specific redistribution permissions are not documented in this repository.",
+    "data_file": null,
+    "schema_scope": "Field descriptions and historical counts describe the omitted snapshot, not available records."
+  }
 }

@@ -2,10 +2,6 @@
   "dataset_name": "GDELT Weekly Aggregated Events",
   "last_updated": "2025-12-20",
   "source": "GDELT 2.1 Doc API (Global Database of Events, Language, and Tone)",
-  "record_count": {
-    "weeks": 53,
-    "total_events": 245
-  },
   "fields": {
     "metadata.source": "API source identifier (GDELT 2.1 Doc API)",
     "metadata.query": "Search query used to filter events",
@@ -20,5 +16,16 @@
     "weekly_events[].events[].sourcecountry": "Country code of the article source",
     "weekly_events[].events[].seendate": "Date when the article was observed by GDELT"
   },
-  "notes": "Contains 245 notable news events across 53 weeks of 2025, organized by week. Events are top article titles per week from GDELT's monitoring of US-related global news coverage. Used by the one-year and weekly-searches visualizations."
+  "notes": "This metadata describes an omitted snapshot. Contains 245 notable news events across 53 weeks of 2025, organized by week. Events are top article titles per week from GDELT's monitoring of US-related global news coverage. Used by the one-year and weekly-searches visualizations.",
+  "historical_record_count": {
+    "weeks": 53,
+    "total_events": 245
+  },
+  "record_count": 0,
+  "availability": {
+    "status": "not_distributed",
+    "reason": "Source-specific redistribution permissions are not documented in this repository.",
+    "data_file": null,
+    "schema_scope": "Field descriptions and historical counts describe the omitted snapshot, not available records."
+  }
 }

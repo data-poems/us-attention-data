@@ -2,12 +2,6 @@
   "dataset_name": "US Global Sentiment Impact Database",
   "last_updated": "2025-12-15",
   "source": "Consolidated from Pew Research Center, Gallup, Morning Consult, and other polling/sentiment sources",
-  "record_count": {
-    "countries": 17,
-    "events": 15,
-    "sentiment_metrics": 2,
-    "regional_aggregates": 4
-  },
   "fields": {
     "metadata.title": "Dataset title",
     "metadata.description": "Full dataset description",
@@ -23,6 +17,19 @@
     "sentiment_metrics": "Two groups of stored favorability and presidential-confidence summaries; calculation methods are absent",
     "regional_aggregates": "Sentiment data aggregated by 4 world regions"
   },
-  "notes": "Polling summaries and historical event annotations for 17 countries and 4 regions. Country timeline years vary from 2003 to 2025; 15 event annotations date from 1954-06-18 to 2023-10-07. Impact scores and polling values are not independently verified. Precise study citations, methods, and redistribution permissions are missing; institution names alone do not substantiate values.",
-  "provenance_status": "Unverified source-level citations and permissions; see README.md#license-and-provenance"
+  "notes": "This metadata describes an omitted snapshot. Polling summaries and historical event annotations for 17 countries and 4 regions. Country timeline years vary from 2003 to 2025; 15 event annotations date from 1954-06-18 to 2023-10-07. Impact scores and polling values are not independently verified. Precise study citations, methods, and redistribution permissions are missing; institution names alone do not substantiate values.",
+  "provenance_status": "Unverified source-level citations and permissions; see README.md#license-and-provenance",
+  "historical_record_count": {
+    "countries": 17,
+    "events": 15,
+    "sentiment_metrics": 2,
+    "regional_aggregates": 4
+  },
+  "record_count": 0,
+  "availability": {
+    "status": "not_distributed",
+    "reason": "Individual polling study citations, methodology, and redistribution permissions are missing.",
+    "data_file": null,
+    "schema_scope": "Field descriptions and historical counts describe the omitted snapshot, not available records."
+  }
 }

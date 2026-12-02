@@ -2,7 +2,6 @@
   "dataset_name": "Wikipedia Event-Driven Article Pageviews",
   "last_updated": "2026-01-22",
   "source": "Wikimedia REST API (Pageviews)",
-  "record_count": 10,
   "fields": {
     "article": "Wikipedia article title",
     "avg_daily_views": "Average daily pageviews over the analysis period",
@@ -10,5 +9,13 @@
     "total_views": "Total accumulated pageviews",
     "timeline": "Array of daily pageview counts with dates"
   },
-  "notes": "Tracks 10 Wikipedia articles that experienced significant traffic spikes during major news events. Each article includes a daily timeline of pageviews showing how public attention surged in response to specific events. Companion dataset to wikipedia_trending.json."
+  "notes": "This metadata describes an omitted snapshot. Tracks 10 Wikipedia articles that experienced significant traffic spikes during major news events. Each article includes a daily timeline of pageviews showing how public attention surged in response to specific events. Companion dataset to wikipedia_trending.json.",
+  "historical_record_count": 10,
+  "record_count": 0,
+  "availability": {
+    "status": "not_distributed",
+    "reason": "Source-specific redistribution permissions are not documented in this repository.",
+    "data_file": null,
+    "schema_scope": "Field descriptions and historical counts describe the omitted snapshot, not available records."
+  }
 }

@@ -2,12 +2,6 @@
   "dataset_name": "Weekly Regional Attention Timeline",
   "last_updated": "2025-12-20",
   "source": "Wikipedia and GDELT components with derived regional scores; Google Trends components are entirely null",
-  "record_count": {
-    "weeks": 51,
-    "regions_per_week": 6,
-    "google_trends_components": 306,
-    "null_google_trends_components": 306
-  },
   "fields": {
     "metadata.generated_at": "ISO 8601 timestamp when the data was generated",
     "metadata.sources": "Historical source filenames; google_trends_interest.json is absent from this repository",
@@ -16,6 +10,19 @@
     "weekly_timeline[].components": "Object keyed by region, each containing google_trends (null), gdelt, and wikipedia",
     "weekly_timeline[].regions": "Derived regional scores; normalization code is absent"
   },
-  "notes": "All 306 Google Trends component values are null. The file is not a three-source composite. Wikipedia country labels use language-edition proxies. Raw component values have different units; regional scores are relative and are not sentiment measurements. The original Google Trends input and normalization code are not included.",
-  "date_range": "Week starts: 2024-12-30 to 2025-12-15"
+  "notes": "This metadata describes an omitted snapshot. All 306 Google Trends component values are null. The file is not a three-source composite. Wikipedia country labels use language-edition proxies. Raw component values have different units; regional scores are relative and are not sentiment measurements. The original Google Trends input and normalization code are not included.",
+  "date_range": "Week starts: 2024-12-30 to 2025-12-15",
+  "historical_record_count": {
+    "weeks": 51,
+    "regions_per_week": 6,
+    "google_trends_components": 306,
+    "null_google_trends_components": 306
+  },
+  "record_count": 0,
+  "availability": {
+    "status": "not_distributed",
+    "reason": "Source-specific redistribution permissions are not documented in this repository.",
+    "data_file": null,
+    "schema_scope": "Field descriptions and historical counts describe the omitted snapshot, not available records."
+  }
 }
