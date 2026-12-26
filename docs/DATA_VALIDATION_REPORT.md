@@ -109,12 +109,7 @@ All datasets have companion `*_metadata.json` files with:
 3. **Wikipedia Attention Analytics** - Pageviews analysis
 
 ### Access Pattern
-Data currently lives at:
-- `/home/coolhand/html/datavis/data_trove/data/attention/` (canonical)
-- `/home/coolhand/html/datavis/data_trove/attention/` (symlinks)
-
-Should be mirrored to:
-- `/home/coolhand/datasets/us-attention-data/` (new repo)
+The [dataset index](../dataset_index.json) lists the files in the repository root.
 
 ---
 
