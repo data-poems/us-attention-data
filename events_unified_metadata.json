@@ -1,10 +1,10 @@
 {
   "dataset_name": "Unified Events Database",
-  "last_updated": "2025-12-19",
+  "last_updated": "2026-12-27",
   "source": "Consolidated from unified_data.json, events-database.js, events.json, and weekly_trends.json",
-  "record_count": 177,
+  "record_count": 34,
   "fields": {
-    "metadata.version": "Schema version (3.0)",
+    "metadata.version": "Schema version (3.1)",
     "metadata.last_updated": "Date of last data update",
     "metadata.sources": "Array of source files used to compile this dataset",
     "metadata.total_events": "Total number of events in the dataset",
@@ -21,5 +21,5 @@
     "events[].tags": "Categorical tags for the event",
     "events[].week": "Week number within the year"
   },
-  "notes": "Master unified event database combining multiple attention data sources into a single timeline of 177 significant events. Includes impact scoring, sentiment analysis, and cross-referenced Google Trends data. Version 3.0 schema. Used by the one-year US global sentiment visualization."
+  "notes": "34 events: 15 dated from 1954 to 2023, and 19 with a 2025 week number only. Version 3.1 removes 143 events that were marked is_hypothetical and came from a scenario database. Impact scores and sentiment are assigned, not measured; the file records no method or source for them. Used by the one-year US global sentiment visualization."
 }

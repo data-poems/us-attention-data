@@ -6,7 +6,7 @@
     "Wikipedia Pageviews API",
     "GDELT Project Event Database"
   ],
-  "date_range": "2020-2025",
+  "date_range": "2025 (daily and weekly series run from December 30, 2024 to January 18, 2026, depending on the file)",
   "update_frequency": "Weekly",
   "files": [
     {
@@ -36,7 +36,7 @@
     {
       "name": "events_unified.json",
       "size_mb": 0.09,
-      "description": "Unified event data across all sources",
+      "description": "34 events: 15 dated from 1954 to 2023, 19 with a 2025 week number only",
       "columns": ["date", "event", "source", "impact"]
     },
     {
@@ -54,11 +54,11 @@
     {
       "name": "unified_data.json",
       "size_mb": 0.03,
-      "description": "Combined dataset across all attention sources",
+      "description": "Published opinion figures on the United States for 17 countries, plus 15 events",
       "columns": ["date", "source", "metric", "value"]
     }
   ],
   "fetcher_script": "tools/fetchers/fetch_attention_data.py",
-  "last_updated": "2025-12-23",
+  "last_updated": "2026-12-27",
   "notes": "Used by us-sentiment, trends-2025, and weekly-searches visualizations. Data consolidated from one-year/shared_data/ with symlinks for backward compatibility."
 }

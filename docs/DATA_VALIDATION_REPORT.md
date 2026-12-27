@@ -2,11 +2,13 @@
 
 **Date**: 2026-02-14
 **Validator**: geepers-doublecheck
-**Status**: ✅ **VERIFIED AUTHENTIC**
+**Status**: Corrected December 27, 2026
+
+> **Correction.** This report said no synthetic data was detected. That was wrong. 143 of the 177 events in `events_unified.json` were marked `is_hypothetical` and came from a scenario database. They have been removed, which leaves 34. The checks below cover the API files and predate that fix.
 
 ## Summary
 
-All 10 attention datasets validated as **real data from legitimate APIs**. No synthetic data detected. Ready for publication to HuggingFace and GitHub.
+The Wikipedia, Google Trends and GDELT files validated as **real data from legitimate APIs**. The two files marked multi-source below hold assigned scores and published opinion figures, not API data.
 
 ---
 
@@ -21,7 +23,7 @@ All 10 attention datasets validated as **real data from legitimate APIs**. No sy
 | `weekly_trends.json` | 26 KB | - | Google Trends (pytrends) | - |
 | `gdelt_timeline.json` | 131 KB | 44 countries | GDELT 2.1 Doc API | 2025-12-20 |
 | `gdelt_weekly_events.json` | 158 KB | - | GDELT 2.1 Doc API | - |
-| `events_unified.json` | 88 KB | 177 events | Multi-source | - |
+| `events_unified.json` | 19 KB | 34 events | Multi-source | - |
 | `unified_data.json` | 27 KB | 15 events | Multi-source | - |
 | `weekly_attention_timeline.json` | 56 KB | - | Multi-source | - |
 
@@ -67,7 +69,7 @@ All datasets have companion `*_metadata.json` files with:
 - Companion metadata files with schema documentation
 - Consistent field naming conventions
 
-### ✅ No Synthetic Data Red Flags
+### Synthetic data checks (API files only)
 - ❌ No identical timestamps across records
 - ❌ No generic sequential names
 - ❌ No suspiciously uniform distributions
@@ -117,13 +119,11 @@ The [dataset index](../dataset_index.json) lists the files in the repository roo
 
 | Category | Score | Notes |
 |----------|-------|-------|
-| **Authenticity** | ✅ 100% | All data from real APIs |
+| **Authenticity** | See correction | 143 hypothetical events removed December 27, 2026 |
 | **Documentation** | ✅ 95% | Excellent metadata coverage |
 | **Freshness** | ✅ 90% | Updated Dec 2025 - Jan 2026 |
 | **Completeness** | ✅ 100% | All expected fields present |
 | **Consistency** | ✅ 95% | Minor variations in metadata format |
-
-**Overall**: ✅ **PUBLICATION READY**
 
 ---
 

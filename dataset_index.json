@@ -102,8 +102,8 @@
           "local_file": "data/events_unified.json",
           "source": "Multi-source aggregation",
           "size_mb": 0.088,
-          "records": 177,
-          "note": "Combines Wikipedia events with GDELT and Trends data",
+          "records": 34,
+          "note": "15 events dated 1954 to 2023, 19 with a 2025 week number only. 143 hypothetical events were removed December 27, 2026",
           "format": "JSON"
         },
         {
