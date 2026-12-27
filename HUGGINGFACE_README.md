@@ -24,6 +24,10 @@ size_categories:
 
 Digital attention metrics tracking Wikipedia pageviews, Google Trends search interest, and GDELT global event coverage for United States-related topics throughout 2025.
 
+## Corrected December 27, 2026
+
+Earlier copies described `events_unified.json` as events merged from all three sources. 143 of its 177 events were marked `is_hypothetical` and came from a scenario database, so I removed them. The old text also claimed 2020 to 2025. The attention series cover 2025. If you downloaded an earlier copy, replace it.
+
 ## Dataset Description
 
 This dataset aggregates attention signals from three authoritative sources to track how digital attention flows around US-related topics:
@@ -59,9 +63,17 @@ This dataset aggregates attention signals from three authoritative sources to tr
 - `gdelt_weekly_events.json` - 158 KB - Weekly event aggregation
 
 #### Unified Cross-Source
-- `events_unified.json` - 88 KB - 177 events combined
-- `unified_data.json` - 27 KB - High-level unified analysis
+- `events_unified.json` - 19 KB - 34 events: 15 dated from 1954 to 2023, 19 with a 2025 week number only
+- `unified_data.json` - 27 KB - Published opinion figures on the United States for 17 countries, plus 15 events
 - `weekly_attention_timeline.json` - 56 KB - Weekly cross-platform metrics
+
+### Limits
+
+- **Wikipedia has no country counts.** A country here stands for a language edition, so the US, Canada and the UK have identical figures, and so do the countries that share Spanish or Arabic.
+- **58 of the 138 search terms are zero all year.** Read those as missing, not as no interest.
+- **GDELT has no data for 14 of the 44 countries.** Requests failed for Germany, Ukraine, Russia, Chile, Israel, Iraq, Yemen, Lebanon, Turkey, Japan and the Philippines. China, South Korea and Palestine came back empty.
+- **Event scores are assigned, not measured.** `impact_score`, `impact` and `sentiment` are editorial weights. The file records no method or source for them. Week numbers on the undated events are approximate.
+- The combined score uses whatever sources were present that week, so compare regions with care.
 
 ### Metadata Files
 
